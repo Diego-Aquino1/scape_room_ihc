@@ -70,7 +70,8 @@ public class CustomGrab : MonoBehaviour
     /// </summary>
     private void GrabItem() {
         //Grab item pointed at item if it is not already grabbed
-        if(ItemInHand == false && OVRInput.GetDown(OVRInput.Button.PrimaryHandTrigger, Controller) && ItemInFocus != null && OtherHand.GrabbedItem != ItemInFocus) {
+        // Check if Controller is properly assigned before using it
+        if(ItemInHand == false && Controller != OVRInput.Controller.None && OVRSetupHelper.SafeGetControllerButton(OVRInput.Button.PrimaryHandTrigger, Controller) && ItemInFocus != null && OtherHand.GrabbedItem != ItemInFocus) {
             GrabbedItem = ItemInFocus;
             ItemInHand = true;
             gameObject.GetComponent<OVRGrabber>().GrabBeginFromDistance(GrabbedItem.GetComponent<OVRGrabbable>(), colliderHit);

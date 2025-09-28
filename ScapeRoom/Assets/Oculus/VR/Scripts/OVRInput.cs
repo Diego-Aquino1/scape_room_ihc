@@ -2889,7 +2889,16 @@ public static class OVRInput
 		{
 			controllerType = Controller.Gamepad;
 
-			initialized = OVR_GamepadController_Initialize();
+			try
+			{
+				initialized = OVR_GamepadController_Initialize();
+			}
+			catch (System.DllNotFoundException)
+			{
+				// OVRGamepad.bundle not compatible with Apple Silicon - disable gamepad support
+				Debug.LogWarning("OVRGamepad.bundle not available for current architecture. Gamepad support disabled.");
+				initialized = false;
+			}
 		}
 
 		~OVRControllerGamepadMac()

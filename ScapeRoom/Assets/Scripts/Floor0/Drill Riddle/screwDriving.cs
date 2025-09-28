@@ -27,7 +27,7 @@ public class screwDriving : MonoBehaviour
         // If grabbed, looks if the index trigger is pressed
         if(Drill.GetComponent<OVRGrabbable>().isGrabbed)
         {
-            if (OVRInput.Get(OVRInput.Axis1D.SecondaryIndexTrigger)> 0.5f || OVRInput.Get(OVRInput.Axis1D.PrimaryIndexTrigger) > 0.5f)
+            if (OVRSetupHelper.SafeGetControllerAxis(OVRInput.Axis1D.SecondaryIndexTrigger, OVRInput.Controller.RTouch) > 0.5f || OVRSetupHelper.SafeGetControllerAxis(OVRInput.Axis1D.PrimaryIndexTrigger, OVRInput.Controller.LTouch) > 0.5f)
             {
                 trigger = true;
             }
@@ -53,7 +53,11 @@ public class screwDriving : MonoBehaviour
                 audio.time = 1f;
                 audio.Play();
             }
-            OVRInput.SetControllerVibration(0.3f, 0.3f, Drill.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            // Check if drill is grabbed before accessing controller
+            if (Drill.GetComponent<OVRGrabbable>().grabbedBy != null)
+            {
+                OVRInput.SetControllerVibration(0.3f, 0.3f, Drill.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            }
             // If on the screw, rotate the screw
             if (onscrew){
                 rb.transform.position = rb.transform.position + new Vector3(0,0.002f,0);
@@ -67,7 +71,11 @@ public class screwDriving : MonoBehaviour
         else
         {
             audio.Stop();
-            OVRInput.SetControllerVibration(0.0f, 0.0f, Drill.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            // Check if drill is grabbed before accessing controller
+            if (Drill.GetComponent<OVRGrabbable>().grabbedBy != null)
+            {
+                OVRInput.SetControllerVibration(0.0f, 0.0f, Drill.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            }
         }
 
         // After the screw has been descrewed enough, it removes it with addforce and make it kinematic

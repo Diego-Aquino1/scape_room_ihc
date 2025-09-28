@@ -33,7 +33,7 @@ public class FireExtinguisher : MonoBehaviour
         // Checks if grabbable for index trigger input
         if (fireExtinguisher.GetComponent<OVRGrabbable>().isGrabbed )
         {
-            if (OVRInput.Get(OVRInput.Axis1D.SecondaryIndexTrigger) > 0.5f || OVRInput.Get(OVRInput.Axis1D.PrimaryIndexTrigger) > 0.5f)
+            if (OVRSetupHelper.SafeGetControllerAxis(OVRInput.Axis1D.SecondaryIndexTrigger, OVRInput.Controller.RTouch) > 0.5f || OVRSetupHelper.SafeGetControllerAxis(OVRInput.Axis1D.PrimaryIndexTrigger, OVRInput.Controller.LTouch) > 0.5f)
             {
                 trigger = true;
             }
@@ -61,7 +61,11 @@ public class FireExtinguisher : MonoBehaviour
                 audio.time = 2f;
                 audio.Play();
             }
-            OVRInput.SetControllerVibration(0.3f, 0.3f, fireExtinguisher.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            // Check if fire extinguisher is grabbed before accessing controller
+            if (fireExtinguisher.GetComponent<OVRGrabbable>().grabbedBy != null)
+            {
+                OVRInput.SetControllerVibration(0.3f, 0.3f, fireExtinguisher.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            }
             if (onFire)
             {
                 foreach(ParticleSystem fireEffect in fireEffects)
@@ -76,7 +80,11 @@ public class FireExtinguisher : MonoBehaviour
         else
         {
             audio.Stop();
-            OVRInput.SetControllerVibration(0f, 0f, fireExtinguisher.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            // Check if fire extinguisher is grabbed before accessing controller
+            if (fireExtinguisher.GetComponent<OVRGrabbable>().grabbedBy != null)
+            {
+                OVRInput.SetControllerVibration(0f, 0f, fireExtinguisher.GetComponent<OVRGrabbable>().grabbedBy.m_controller);
+            }
             foamEffect.Stop();
         }
 
