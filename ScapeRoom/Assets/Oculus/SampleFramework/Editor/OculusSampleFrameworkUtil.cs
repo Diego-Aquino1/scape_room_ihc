@@ -29,7 +29,8 @@ public class OculusSampleFrameworkUtil
     {
       if (EditorApplication.isPlaying)
       {
-        OVRPlugin.SendEvent("load", OVRPlugin.wrapperVersion.ToString(), "sample_framework");
+        // Use safe method for Unity 6000 compatibility
+        OVRSetupHelper.SafeSendOVREvent("load", OVRPlugin.wrapperVersion?.ToString(), "sample_framework");
       }
     };
 #endif
@@ -40,7 +41,8 @@ public class OculusSampleFrameworkUtil
   {
     if (state == PlayModeStateChange.EnteredPlayMode)
     {
-      OVRPlugin.SendEvent("load", OVRPlugin.wrapperVersion.ToString(), "sample_framework");
+      // Use safe method for Unity 6000 compatibility
+      OVRSetupHelper.SafeSendOVREvent("load", OVRPlugin.wrapperVersion?.ToString(), "sample_framework");
     }
   }
 #endif
